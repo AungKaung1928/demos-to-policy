@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { rows, source } from './data/valloss'
 import { ChunkChapter } from './ChunkChapter'
 import { CompoundChapter } from './CompoundChapter'
@@ -69,11 +69,13 @@ const OUTPUT = { en: ['1 action', 'chunk of 20 actions'], ja: ['1 アクショ�
 export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
   const [metric, setMetric] = useState<Metric>('loss')
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
   const t = T[lang]
   const pick = (l: Lang) => {
     setLang(l)
     saveLang(l)
-    document.documentElement.lang = l
   }
   const value = (i: number) => (metric === 'loss' ? rows[i].valL1 : rows[i].success)
   const order = rows
