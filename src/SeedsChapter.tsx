@@ -15,7 +15,7 @@ const T = {
     allRead: (m: string, s: string) => `${m} ± ${s} over 6 training seeds`,
     oneRead: (v: string) => `${v} from one training seed`,
     chart: 'Lift success per training run',
-    note: 'A paper that trains once can report anything from 0.12 to 0.92 for this recipe. The ± over evaluation episodes on one run (0.75 ± 0.03 for the 30-epoch run in chapter 3) hides this, because it measures the test scenes, not the training. The 30-epoch recipe, trained two more times, gave 0.73 and 0.28. Report several training seeds, or say that you did not.',
+    note: 'A paper that trains once can report anything from 0.12 to 0.92 for this recipe. The ± over evaluation episodes on one run (0.75 ± 0.03 for the 30-epoch run in chapter 3) hides this, because it measures the test scenes, not the training. The 30-epoch recipe, trained three more times, gave 0.73, 0.28 and 0.73. The same network trained to predict one action gave 0.08, 0.03 and 0.13, so the chunk wins with every one of these seeds. Report several training seeds, or say that you did not.',
     caveat:
       'ACTLite, 200 demonstrations, 20 epochs, lift on nominal physics, 50 evaluation episodes per run, on scenes that are also in the demonstrations. The README lists the six values sorted, so the runs here are in that order, not seed order.',
   },
@@ -31,7 +31,7 @@ const T = {
     allRead: (m: string, s: string) => `学習シード 6 つで ${m} ± ${s}`,
     oneRead: (v: string) => `学習シード 1 つで ${v}`,
     chart: '学習ごとの持ち上げ成功率',
-    note: '1 回だけ学習する論文なら、この手順で 0.12 から 0.92 までどの値でも報告できます。1 回の学習に対する評価エピソードの ± (第 3 章の 30 エポックの学習での 0.75 ± 0.03) ではこれは見えません。それは評価の場面のばらつきで、学習のばらつきではないからです。30 エポックの手順でさらに 2 回学習すると、0.73 と 0.28 でした。学習シードを複数回して報告するか、していないと明記しましょう。',
+    note: '1 回だけ学習する論文なら、この手順で 0.12 から 0.92 までどの値でも報告できます。1 回の学習に対する評価エピソードの ± (第 3 章の 30 エポックの学習での 0.75 ± 0.03) ではこれは見えません。それは評価の場面のばらつきで、学習のばらつきではないからです。30 エポックの手順でさらに 3 回学習すると、0.73、0.28、0.73 でした。同じネットワークを 1 アクションの予測で学習すると 0.08、0.03、0.13 で、この 3 つのシードではどれもチャンクが上回りました。学習シードを複数回して報告するか、していないと明記しましょう。',
     caveat:
       'ACTLite、デモ 200 本、20 エポック、標準の物理で持ち上げ、学習ごとに評価 50 エピソード (デモにも含まれる場面)。README には 6 つの値が大きい順に並んでいるため、ここでの学習番号はその順で、シード番号ではありません。',
   },
