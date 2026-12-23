@@ -1,6 +1,7 @@
-// so-arm100-vla README lines 17-21 (at a glance) and 61 (key point "The encoder ablation has no power"),
-// measured 2026-09-24: lift/push/reach/pick_place pooled, nominal physics, 20 episodes x 5 evaluation
-// seeds per (task, colour) cell, mean ± sd over evaluation seeds, one training seed per row.
+// so-arm100-vla at 0a9317f: README table of success per split, and runs/scene_overlap.json ("clean").
+// Measured 2026-09-24: reach/push/lift/pick_place pooled, nominal physics, 20 episodes per evaluation seed,
+// 3 or 4 seeds per (task, colour) cell, mean ± sd over evaluation seeds, one training seed per row.
+// Corrected 2026-12-23: evaluation seeds that reuse a scene of the training demonstrations are left out.
 export type Split = 'seen' | 'paraphrase' | 'combo'
 
 export interface Encoder {
@@ -10,18 +11,17 @@ export interface Encoder {
 }
 
 export const encoders: Encoder[] = [
-  { id: 'minilm-film', label: 'MiniLM + FiLM', score: { seen: [0.11, 0.081], paraphrase: [0.097, 0.06], combo: [0.027, 0.046] } },
-  { id: 'hashed', label: 'Hashed bag of words', score: { seen: [0.092, 0.046], paraphrase: [0.073, 0.057], combo: [0.027, 0.021] } },
-  { id: 'minilm-nofilm', label: 'MiniLM, no FiLM', score: { seen: [0.137, 0.075], paraphrase: [0.11, 0.056], combo: [0.033, 0.038] } },
+  { id: 'minilm-film', label: 'MiniLM + FiLM', score: { seen: [0.102, 0.081], paraphrase: [0.098, 0.06], combo: [0.036, 0.051] } },
+  { id: 'hashed', label: 'Hashed bag of words', score: { seen: [0.083, 0.04], paraphrase: [0.065, 0.046], combo: [0.029, 0.018] } },
+  { id: 'minilm-nofilm', label: 'MiniLM, no FiLM', score: { seen: [0.127, 0.059], paraphrase: [0.099, 0.035], combo: [0.029, 0.026] } },
 ]
 
 export const splits: Split[] = ['seen', 'paraphrase', 'combo']
 
-/** True when every encoder's mean lies inside every other encoder's mean ± sd. */
-export function allInsideSpread(split: Split): boolean {
-  return encoders.every((a) =>
-    encoders.every((b) => Math.abs(a.score[split][0] - b.score[split][0]) <= b.score[split][1]),
-  )
+/** True when the mean ± sd ranges of all encoders share a common part. */
+export function rangesOverlap(split: Split): boolean {
+  const s = encoders.map((e) => e.score[split])
+  return Math.max(...s.map(([m, sd]) => m - sd)) <= Math.min(...s.map(([m, sd]) => m + sd))
 }
 
 export const source = { label: 'so-arm100-vla README, at a glance', ref: 'github.com/AungKaung1928/so-arm100-vla' }
