@@ -6,11 +6,11 @@ const KS = [1, 2, 5, 10, 20]
 const EPISODE = 200 // steps, illustration only
 const EPS = 0.001 // per-decision error, illustration only
 
-// so-arm100-il README lines 31 and 34-35: ACTLite (chunk of 20), lift, 100 episodes x 5 seeds (nominal).
+// so-arm100-il README results table: ACTLite (chunk of 20), lift, 100 episodes x evaluation seeds 1-4 (seed 0 reuses demonstration scenes).
 const CELLS = [
-  { id: 'nominal', chunk: [0.77, 0.05] },
-  { id: 'small', chunk: [0.38, 0.05] },
-  { id: 'laggy', chunk: [0.65, 0.02] },
+  { id: 'nominal', chunk: [0.75, 0.03] },
+  { id: 'small', chunk: [0.39, 0.06] },
+  { id: 'laggy', chunk: [0.64, 0.02] },
   { id: 'weak', chunk: [0.7, 0.04] },
 ] as const
 
@@ -26,9 +26,9 @@ const T = {
     bound: 'Bound on extra mistakes, (T/k)²ε',
     measured: 'Measured: the chunk-of-20 policy under shifted physics, lift success',
     cells: { nominal: 'Nominal physics', small: 'Smaller cube', laggy: 'Action latency', weak: 'Weaker motors' },
-    note: 'On nominal physics the chunk policy reaches 0.77 where single-step cloning reached 0.05 (chapter 1). Its weak spot is a smaller cube: 0.38, while the scripted expert still gets 0.73 there. Committing to 20 actions also means not reacting for 20 steps.',
+    note: 'On nominal physics the chunk policy reaches 0.75 where single-step cloning reached 0.06 (chapter 1). Its weak spot is a smaller cube: 0.39, while the scripted expert still gets 0.73 there. Committing to 20 actions also means not reacting for 20 steps.',
     caveat:
-      'so-arm100-il ACTLite, 200 demonstrations, one training seed, 100 episodes × 5 evaluation seeds. On latency and weaker motors the expert loses at most 0.01.',
+      'so-arm100-il ACTLite, 200 demonstrations, one training seed, 100 episodes × 4 evaluation seeds. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. On latency and weaker motors the expert loses at most 0.01.',
     src: 'Zhao et al. 2023, ACT',
   },
   ja: {
@@ -42,9 +42,9 @@ const T = {
     bound: '余分なミスの上界 (T/k)²ε',
     measured: '計測値: 20 アクションのチャンク方策を物理を変えて評価 (持ち上げ成功率)',
     cells: { nominal: '標準の物理', small: '小さいキューブ', laggy: 'アクションの遅延', weak: '弱いモーター' },
-    note: '標準の物理では、チャンク方策は 0.77 に達します。1 ステップの行動クローニングは 0.05 でした (第 1 章)。弱点は小さいキューブで 0.38 です。スクリプトのエキスパートはそこでも 0.73 を出します。20 アクション先まで決めることは、20 ステップの間反応しないことでもあります。',
+    note: '標準の物理では、チャンク方策は 0.75 に達します。1 ステップの行動クローニングは 0.06 でした (第 1 章)。弱点は小さいキューブで 0.39 です。スクリプトのエキスパートはそこでも 0.73 を出します。20 アクション先まで決めることは、20 ステップの間反応しないことでもあります。',
     caveat:
-      'so-arm100-il の ACTLite、デモ 200 本、学習シード 1、100 エピソード × 評価シード 5。遅延と弱いモーターでは、エキスパートの低下は最大 0.01 です。',
+      'so-arm100-il の ACTLite、デモ 200 本、学習シード 1、100 エピソード × 評価シード 4。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。遅延と弱いモーターでは、エキスパートの低下は最大 0.01 です。',
     src: 'Zhao et al. 2023, ACT',
   },
 }

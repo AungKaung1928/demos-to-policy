@@ -1,4 +1,4 @@
-// so-arm100-il README line 36 and key point at line 47: ACTLite, 200 demonstrations, 20 epochs,
+// so-arm100-il docs/DETAILS.md, scaling curve: ACTLite, 200 demonstrations, 20 epochs,
 // 6 training seeds, lift success over 50 evaluation episodes each. The README lists the six values
 // sorted, not by seed number, so they are labelled run 1..6 here.
 export const seeds = [0.92, 0.82, 0.76, 0.24, 0.18, 0.12]

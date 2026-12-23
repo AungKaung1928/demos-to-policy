@@ -4,9 +4,9 @@ Five questions about the numbers of imitation-learned robot policies, each answe
 
 <img src=".github/media/overview.webp" width="720" alt="Chapter 1, Small mistakes compound: sliders for per-step error and episode length, bars for the behaviour-cloning and DAgger bounds">
 
-- **Do small mistakes compound?** The behaviour-cloning vs DAgger bounds as an illustration, then the measured 0.05 vs 0.14.
+- **Do small mistakes compound?** The behaviour-cloning vs DAgger bounds as an illustration, then the measured 0.06 vs 0.12.
 - **Why predict a chunk of actions?** T/k decisions per episode, and the chunk policy under shifted physics.
-- **Can validation loss lie?** A single-step policy with 3.6x lower loss lifts the cube 0.05 of the time; a 20-action chunk policy, 0.77.
+- **Can validation loss lie?** A single-step policy with 3.6x lower loss lifts the cube 0.06 of the time; a 20-action chunk policy, 0.75 in one training run.
 - **Is one seed enough?** Six training runs of one recipe land anywhere from 0.12 to 0.92.
 - **Can an ablation prove nothing?** Three language policies have overlapping spreads at 3-13% success.
 
