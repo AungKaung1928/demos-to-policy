@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { rows, source } from './data/valloss'
+import { fair } from './data/chunk'
 import { ChunkChapter } from './ChunkChapter'
 import { CompoundChapter } from './CompoundChapter'
 import { LanguageChapter } from './LanguageChapter'
@@ -23,9 +24,9 @@ const T = {
     best: 'ranked first',
     table: 'Both numbers',
     cols: ['Policy', 'Output', 'Val L1', 'Lift success'],
-    why: 'Validation loss scores one prediction at a time against the demonstrator. On the arm, small errors push the policy into states the demonstrations never showed, and a one-step policy has no plan to recover. The chunk commits to 20 actions, so fewer decisions are made off the demonstration path. Lesson: rank policies by rollouts, not by loss.',
+    why: 'Validation loss scores one prediction at a time against the demonstrator. On the arm, small errors push the policy into states the demonstrations never showed, and the loss says nothing about those. Why the chunk policy lifts more is not separated here: it is a different network, it trains on 20 future steps, and it averages overlapping predictions. Lesson: rank policies by rollouts, not by loss.',
     caveat:
-      'Simulated SO-100 arm, nominal physics, 100 episodes × 4 evaluation seeds, one training seed per policy. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. Val L1 on normalised actions, final epoch. The two losses come from different output heads, so they are not on exactly the same footing; the ranking flip is the point, not the ratio.',
+      `Simulated SO-100 arm, nominal physics, 100 episodes × 4 evaluation seeds, one training seed per policy. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. Val L1 on normalised actions, final epoch. The two losses are not on the same footing: the chunk loss is a mean over 20 future steps, so the ratio means little. A fair comparison flips too: with the same network and the loss of the current action only, the one-action version has the lower loss for each of 3 training seeds (mean ${fair.loss1.toFixed(3)} against ${fair.loss20.toFixed(3)}) and lifts less (${fair.lift1.toFixed(2)} against ${fair.lift20.toFixed(2)}). Corrected on 2026-12-31: the text said that the chunk policy commits to 20 actions and so decides less often; it predicts again at every step.`,
     lang: 'Language',
     contents: 'Chapters',
     toc: [
@@ -49,9 +50,9 @@ const T = {
     best: '1 位',
     table: '両方の数値',
     cols: ['方策', '出力', '検証 L1', '持ち上げ成功率'],
-    why: '検証ロスは、予測を 1 回ずつデモと比べて採点します。アーム上では小さな誤差が積み重なり、デモにない状態へ方策を押し出します。1 ステップの方策には立て直す計画がありません。チャンクは 20 アクション先まで決めるので、デモの経路から外れたところで下す判断が減ります。教訓: 方策はロスではなくロールアウトで比べること。',
+    why: '検証ロスは、予測を 1 回ずつデモと比べて採点します。アーム上では小さな誤差が積み重なり、デモにない状態へ方策を押し出します。ロスはその状態について何も教えてくれません。チャンク方策のほうがよく持ち上げる理由は、ここでは切り分けていません。ネットワークが違い、20 ステップ先まで学習し、重なった予測を平均しているからです。教訓: 方策はロスではなくロールアウトで比べること。',
     caveat:
-      'シミュレーションの SO-100 アーム、標準の物理、100 エピソード × 評価シード 4、方策ごとに学習シード 1。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。検証 L1 は正規化したアクションでの最終エポックの値です。2 つのロスは出力ヘッドが異なるため厳密には同じ土俵ではありません。大事なのは比ではなく順位の逆転です。',
+      `シミュレーションの SO-100 アーム、標準の物理、100 エピソード × 評価シード 4、方策ごとに学習シード 1。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。検証 L1 は正規化したアクションでの最終エポックの値です。2 つのロスは同じ土俵ではありません。チャンクのロスは 20 ステップ先までの平均なので、比にはあまり意味がありません。公平に比べても順位は逆転します。同じネットワークで現在のアクションだけのロスを見ると、3 つの学習シードすべてで 1 アクションのほうがロスは低く (平均 ${fair.loss1.toFixed(3)} 対 ${fair.loss20.toFixed(3)})、持ち上げ成功率も低くなります (${fair.lift1.toFixed(2)} 対 ${fair.lift20.toFixed(2)})。2026-12-31 に訂正: チャンク方策は 20 アクション先まで決めるので判断が減ると書いていましたが、実際には毎ステップ予測し直します。`,
     lang: '表示言語',
     contents: '章',
     toc: [

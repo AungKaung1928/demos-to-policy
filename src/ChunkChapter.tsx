@@ -1,18 +1,11 @@
 import { useState } from 'react'
+import { cells, expert, seeds16 } from './data/chunk'
 import { bcBound } from './lib/bounds'
 import { useLang } from './i18n'
 
 const KS = [1, 2, 5, 10, 20]
 const EPISODE = 200 // steps, illustration only
 const EPS = 0.001 // per-decision error, illustration only
-
-// so-arm100-il README results table: ACTLite (chunk of 20), lift, 100 episodes x evaluation seeds 1-4 (seed 0 reuses demonstration scenes).
-const CELLS = [
-  { id: 'nominal', chunk: [0.75, 0.03] },
-  { id: 'small', chunk: [0.39, 0.06] },
-  { id: 'laggy', chunk: [0.64, 0.02] },
-  { id: 'weak', chunk: [0.7, 0.04] },
-] as const
 
 const T = {
   en: {
@@ -25,10 +18,10 @@ const T = {
     decisions: 'Decisions per episode',
     bound: 'Bound on extra mistakes, (T/k)²ε',
     measured: 'Measured: the chunk-of-20 policy under shifted physics, lift success',
-    cells: { nominal: 'Nominal physics', small: 'Smaller cube', laggy: 'Action latency', weak: 'Weaker motors' },
-    note: 'On nominal physics the chunk policy reaches 0.75 where single-step cloning reached 0.06 (chapter 1). Its weak spot is a smaller cube: 0.39, while the scripted expert still gets 0.73 there. Committing to 20 actions also means not reacting for 20 steps.',
+    cells: { nominal: 'Nominal physics', heavy: 'Heavier cube', small: 'Smaller cube', laggy: 'Action latency', weak: 'Weaker motors' },
+    note: `The policy measured here does not run its chunks as in the illustration. It predicts a new chunk at every step and averages the overlapping ones, so it still reacts at every step, and T / k does not describe it. With the same network and ${seeds16.n} training seeds each, a chunk of 20 lifts the cube ${seeds16.chunk20.toFixed(2)} of the time and one action ${seeds16.chunk1.toFixed(2)}. The bars show one run, one of the better ones. It loses most on the heavier and the smaller cube, 0.41 on both. The scripted expert drops there too, from ${expert.nominal.toFixed(2)} to ${expert.heavy.toFixed(2)} and ${expert.small.toFixed(2)}.`,
     caveat:
-      'so-arm100-il ACTLite, 200 demonstrations, one training seed, 100 episodes × 4 evaluation seeds. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. On latency and weaker motors the expert loses at most 0.01.',
+      'so-arm100-il ACTLite, 200 demonstrations, one training seed, 100 episodes × 4 evaluation seeds. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. On latency and weaker motors the expert loses at most 0.01. Corrected on 2026-12-31: the smaller cube was measured again after a fault in the simulator setup (it was 0.39, the expert 0.73) and the heavier cube is added. The text also said that the policy does not react for 20 steps, which is not how it runs.',
     src: 'Zhao et al. 2023, ACT',
   },
   ja: {
@@ -41,10 +34,10 @@ const T = {
     decisions: 'エピソードあたりの判断回数',
     bound: '余分なミスの上界 (T/k)²ε',
     measured: '計測値: 20 アクションのチャンク方策を物理を変えて評価 (持ち上げ成功率)',
-    cells: { nominal: '標準の物理', small: '小さいキューブ', laggy: 'アクションの遅延', weak: '弱いモーター' },
-    note: '標準の物理では、チャンク方策は 0.75 に達します。1 ステップの行動クローニングは 0.06 でした (第 1 章)。弱点は小さいキューブで 0.39 です。スクリプトのエキスパートはそこでも 0.73 を出します。20 アクション先まで決めることは、20 ステップの間反応しないことでもあります。',
+    cells: { nominal: '標準の物理', heavy: '重いキューブ', small: '小さいキューブ', laggy: 'アクションの遅延', weak: '弱いモーター' },
+    note: `ここで計測した方策は、上の説明図のようにはチャンクを実行しません。毎ステップ新しいチャンクを予測し、重なった予測を平均します。そのため毎ステップ反応しており、T / k は当てはまりません。同じネットワークをそれぞれ学習シード ${seeds16.n} 個で比べると、持ち上げ成功率は 20 アクションのチャンクで ${seeds16.chunk20.toFixed(2)}、1 アクションで ${seeds16.chunk1.toFixed(2)} です。棒グラフは 1 回の学習の結果で、良いほうの 1 つです。低下が大きいのは重いキューブと小さいキューブで、どちらも 0.41 です。スクリプトのエキスパートもそこでは ${expert.nominal.toFixed(2)} から ${expert.heavy.toFixed(2)} と ${expert.small.toFixed(2)} に下がります。`,
     caveat:
-      'so-arm100-il の ACTLite、デモ 200 本、学習シード 1、100 エピソード × 評価シード 4。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。遅延と弱いモーターでは、エキスパートの低下は最大 0.01 です。',
+      'so-arm100-il の ACTLite、デモ 200 本、学習シード 1、100 エピソード × 評価シード 4。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。遅延と弱いモーターでは、エキスパートの低下は最大 0.01 です。2026-12-31 に訂正: シミュレータの設定の誤りを直し、小さいキューブを計測し直しました (以前は 0.39、エキスパートは 0.73)。重いキューブも追加しました。また、方策が 20 ステップの間反応しないという説明は、実際の動きと違っていました。',
     src: 'Zhao et al. 2023, ACT',
   },
 }
@@ -99,11 +92,11 @@ export function ChunkChapter() {
       <section className="panel" aria-labelledby="cells-h">
         <h2 id="cells-h">{t.measured}</h2>
         <ul className="bars wide-value">
-          {CELLS.map((c) => (
+          {cells.map((c) => (
             <li key={c.id}>
               <span className="bar-label">{t.cells[c.id]}</span>
               <span className="bar-track">
-                <span className={c.id === 'small' ? 'bar' : 'bar win'} style={{ width: `${c.chunk[0] * 100}%` }} />
+                <span className={c.id === 'small' || c.id === 'heavy' ? 'bar' : 'bar win'} style={{ width: `${c.chunk[0] * 100}%` }} />
               </span>
               <span className="bar-value num">
                 {c.chunk[0].toFixed(2)} ± {c.chunk[1].toFixed(2)}
