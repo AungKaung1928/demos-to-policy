@@ -87,8 +87,8 @@ export const WORDS = {
     ja: ['検出力', '本当にある差を実験で見つけられる確率。成功やシードが少ないと低くなります。'],
   },
   encoder: {
-    en: ['Text encoder', 'the part that turns the instruction into numbers. MiniLM is a ready-made language model; the hashed bag of words only notes which words occur.'],
-    ja: ['テキストエンコーダ', '指示文を数値に変える部分。MiniLM は既製の言語モデルで、hashed bag of words はどの単語があるかだけを見ます。'],
+    en: ['Text encoder', 'the part that turns the instruction into numbers. MiniLM is a ready-made language model; the hashed bag of words only counts words and pairs of neighbouring words, without their meaning.'],
+    ja: ['テキストエンコーダ', '指示文を数値に変える部分。MiniLM は既製の言語モデルで、hashed bag of words は単語と隣り合う 2 語の組を数えるだけで、意味は見ません。'],
   },
   film: {
     en: ['FiLM', 'a way to let the instruction scale and shift the image features inside the network.'],

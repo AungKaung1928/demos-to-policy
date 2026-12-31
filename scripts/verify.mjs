@@ -23,6 +23,7 @@ const check = (ok, name) => {
 
 async function until(f) {
   for (let i = 0; i < 100; i++) {
+    if (server.exitCode !== null) throw new Error(`preview server stopped: is port ${PORT} taken?`)
     const v = await f().catch(() => null)
     if (v) return v
     await sleep(100)
