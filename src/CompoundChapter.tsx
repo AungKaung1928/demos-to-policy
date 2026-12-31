@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { seeds16 } from './data/chunk'
 import { bcBound, daggerBound } from './lib/bounds'
 import { useLang } from './i18n'
+import { Words } from './Words'
 
 const EPS = [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01]
 const TS = [25, 50, 100, 200, 400]
@@ -19,7 +20,7 @@ const T = {
     eyebrow: 'Chapter 1',
     title: 'Small mistakes compound',
     intro:
-      'A cloned policy is trained on states the expert visited. One small mistake puts the robot somewhere the expert never went, where the policy is worse, so the next mistake is more likely. The theory says the damage grows with the square of the episode length.',
+      'A cloned policy is trained on states the expert visited. One small mistake puts the robot somewhere the expert never went, where the policy is worse, so the next mistake is more likely. In theory the mistakes can grow with the square of the episode length.',
     illus: 'Illustration: bounds from the papers, not measured',
     eps: 'Per-step error on expert states, ε:',
     len: 'Episode length, T steps:',
@@ -40,7 +41,7 @@ const T = {
     eyebrow: '第 1 章',
     title: '小さなミスは積み重なる',
     intro:
-      '模倣した方策は、エキスパートが訪れた状態で学習します。小さなミスを 1 つすると、ロボットはエキスパートが行ったことのない状態に入ります。そこでは方策はもっと下手なので、次のミスが起きやすくなります。理論では、損失はエピソード長の 2 乗で増えます。',
+      '模倣した方策は、エキスパートが訪れた状態で学習します。小さなミスを 1 つすると、ロボットはエキスパートが行ったことのない状態に入ります。そこでは方策はもっと下手なので、次のミスが起きやすくなります。理論では、ミスは最大でエピソード長の 2 乗に比例して増えます。',
     illus: '説明用: 論文の上界であり、計測値ではありません',
     eps: 'エキスパートの状態での 1 ステップあたりの誤り率 ε:',
     len: 'エピソード長 T ステップ:',
@@ -74,6 +75,7 @@ export function CompoundChapter() {
         <p className="eyebrow">{t.eyebrow}</p>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <Words chapter="compound" />
       </section>
       <section className="panel" aria-labelledby="bound-h">
         <h2 id="bound-h">{t.unit}</h2>

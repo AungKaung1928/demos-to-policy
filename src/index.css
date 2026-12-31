@@ -124,6 +124,12 @@ h3 {
   color: var(--ink-3);
 }
 
+/* Japanese headings break between phrases, never inside a word */
+:is(h1, h2):lang(ja) {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
 p {
   margin: 0;
 }
@@ -564,5 +570,34 @@ td.num {
 @media (max-width: 600px) {
   .bars.wide-value li {
     grid-template-columns: minmax(0, 1fr) 8.5rem;
+  }
+}
+
+/* Terms in plain words: one line until opened */
+.words summary {
+  padding-block: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.words dl {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+}
+
+.words dt {
+  font-weight: 600;
+}
+
+.words dd {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+}
+
+/* A phone has no keyboard */
+@media (max-width: 600px) and (pointer: coarse) {
+  .page-keys {
+    display: none;
   }
 }

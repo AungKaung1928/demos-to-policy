@@ -7,6 +7,8 @@ import { LanguageChapter } from './LanguageChapter'
 import { SeedsChapter } from './SeedsChapter'
 import { LangContext, initialLang, saveLang } from './i18n'
 import type { Lang } from './i18n'
+import { usePageKeys } from './pageKeys'
+import { Words } from './Words'
 
 type Metric = 'loss' | 'success'
 
@@ -28,6 +30,7 @@ const T = {
     caveat:
       `Simulated SO-100 arm, nominal physics, 100 episodes × 4 evaluation seeds, one training seed per policy. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. Val L1 on normalised actions, final epoch. The two losses are not on the same footing: the chunk loss is a mean over 20 future steps, so the ratio means little. A fair comparison flips too: with the same network and the loss of the current action only, the one-action version has the lower loss for each of 3 training seeds (mean ${fair.loss1.toFixed(3)} against ${fair.loss20.toFixed(3)}) and lifts less (${fair.lift1.toFixed(2)} against ${fair.lift20.toFixed(2)}). Corrected on 2026-12-31: the text said that the chunk policy commits to 20 actions and so decides less often; it predicts again at every step.`,
     lang: 'Language',
+    keys: 'Keys: ← → previous or next chapter · H top of the page · L Japanese · Esc leaves a slider',
     contents: 'Chapters',
     toc: [
       ['compound', 'Small mistakes compound'],
@@ -54,6 +57,7 @@ const T = {
     caveat:
       `シミュレーションの SO-100 アーム、標準の物理、100 エピソード × 評価シード 4、方策ごとに学習シード 1。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。検証 L1 は正規化したアクションでの最終エポックの値です。2 つのロスは同じ土俵ではありません。チャンクのロスは 20 ステップ先までの平均なので、比にはあまり意味がありません。公平に比べても順位は逆転します。同じネットワークで現在のアクションだけのロスを見ると、3 つの学習シードすべてで 1 アクションのほうがロスは低く (平均 ${fair.loss1.toFixed(3)} 対 ${fair.loss20.toFixed(3)})、持ち上げ成功率も低くなります (${fair.lift1.toFixed(2)} 対 ${fair.lift20.toFixed(2)})。2026-12-31 に訂正: チャンク方策は 20 アクション先まで決めるので判断が減ると書いていましたが、実際には毎ステップ予測し直します。`,
     lang: '表示言語',
+    keys: 'キー: ← → 前後の章 · H ページの先頭 · L 英語 · Esc スライダーから出る',
     contents: '章',
     toc: [
       ['compound', '小さなミスは積み重なる'],
@@ -78,6 +82,7 @@ export default function App() {
     setLang(l)
     saveLang(l)
   }
+  usePageKeys(t.toc.map(([id]) => id), () => pick(lang === 'en' ? 'ja' : 'en'))
   const value = (i: number) => (metric === 'loss' ? rows[i].valL1 : rows[i].success)
   const order = rows
     .map((_, i) => i)
@@ -112,6 +117,7 @@ export default function App() {
             <p className="eyebrow">{t.eyebrow}</p>
             <h1>{t.title}</h1>
             <p>{t.intro}</p>
+            <Words chapter="valloss" />
           </section>
 
           <section className="panel" aria-labelledby="rank-h">
@@ -183,6 +189,7 @@ export default function App() {
           <SeedsChapter />
           <LanguageChapter />
         </main>
+        <p className="muted page-keys">{t.keys}</p>
       </div>
     </LangContext.Provider>
   )

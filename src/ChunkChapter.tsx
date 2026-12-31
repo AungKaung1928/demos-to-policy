@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { cells, expert, seeds16 } from './data/chunk'
 import { bcBound } from './lib/bounds'
 import { useLang } from './i18n'
+import { Words } from './Words'
 
 const KS = [1, 2, 5, 10, 20]
 const EPISODE = 200 // steps, illustration only
@@ -55,6 +56,7 @@ export function ChunkChapter() {
         <p className="eyebrow">{t.eyebrow}</p>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <Words chapter="chunk" />
       </section>
       <section className="panel" aria-labelledby="chunk-h">
         <h2 id="chunk-h">{t.bound}</h2>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { seeds16 } from './data/chunk'
 import { mean, sd, seeds, source } from './data/seeds'
 import { useLang } from './i18n'
+import { Words } from './Words'
 
 const T = {
   en: {
@@ -49,6 +50,7 @@ export function SeedsChapter() {
         <p className="eyebrow">{t.eyebrow}</p>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <Words chapter="seeds" />
       </section>
       <section className="panel" aria-labelledby="seeds-h">
         <h2 id="seeds-h">{t.chart}</h2>

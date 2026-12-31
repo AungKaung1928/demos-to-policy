@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { encoders, rangesOverlap, source, splits } from './data/language'
 import type { Split } from './data/language'
 import { useLang } from './i18n'
+import { Words } from './Words'
 
 const MAX = 0.25 // axis top, success rate
 
@@ -54,6 +55,7 @@ export function LanguageChapter() {
         <p className="eyebrow">{t.eyebrow}</p>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <Words chapter="language" />
       </section>
       <section className="panel" aria-labelledby="lang-h">
         <h2 id="lang-h">{t.chart}</h2>
