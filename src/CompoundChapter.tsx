@@ -33,7 +33,7 @@ const T = {
     srcDagger: 'Ross, Gordon & Bagnell, AISTATS 2011 (DAgger)',
     measured: 'Measured on the simulated arm: lift success',
     rows: { expert: 'Scripted expert', bc: 'Behaviour cloning, 1 action', dagger: 'DAgger, 1 action', chunk: 'Chunk of 20 actions' },
-    note: `DAgger, which asks the expert to label the states the policy actually reaches, scores 0.12 against 0.06 for behaviour cloning: the direction the theory predicts, but far below the expert. The two runs also differ in training epochs and seed, so this is not a clean test of DAgger. The policy that predicts a chunk of actions (chapter 2) scores much higher here, but it is a different network too, and 0.75 is one of its better runs. With the same network and ${seeds16.n} training seeds each, a chunk of 20 lifts ${seeds16.chunk20.toFixed(2)} of the time and one action ${seeds16.chunk1.toFixed(2)}.`,
+    note: `DAgger, which asks the expert to label the states the policy actually reaches, scores 0.12 against 0.06 for behaviour cloning: the direction the theory predicts, but far below the expert. The two runs also differ in training epochs and seed, so this is not a clean test of DAgger. The policy that predicts a chunk of actions (chapter 2) scores much higher here, but it is a different network too, and 0.75 is one of its better runs. With the same network and ${seeds16.n} training seeds each, a chunk of 20 (overlapping predictions averaged) lifts ${seeds16.chunk20.toFixed(2)} of the time and one action ${seeds16.chunk1.toFixed(2)}.`,
     caveat:
       'Measured rows: so-arm100-il, 200 demonstrations, image + proprioception, nominal physics, 100 episodes × 4 evaluation seeds (5 for the expert), one training seed each. Corrected on 2026-12-23: a fifth evaluation seed reused the scenes of the demonstrations and is left out. DAgger adds 100 relabelled rollouts over 5 iterations.',
   },
@@ -54,7 +54,7 @@ const T = {
     srcDagger: 'Ross, Gordon & Bagnell, AISTATS 2011 (DAgger)',
     measured: 'シミュレーションのアームでの計測: 持ち上げ成功率',
     rows: { expert: 'スクリプトのエキスパート', bc: '行動クローニング (1 アクション)', dagger: 'DAgger (1 アクション)', chunk: '20 アクションのチャンク' },
-    note: `DAgger は、方策が実際にたどり着いた状態にエキスパートのラベルを付け直します。行動クローニングの 0.06 に対して 0.12 で、理論の予測どおりの方向ですが、エキスパートには遠く及びません。2 つの学習はエポック数とシードも違うので、DAgger だけの効果を調べた比較ではありません。アクションをチャンクで予測する方策 (第 2 章) はここではるかに高い成功率ですが、ネットワークも違い、0.75 は良いほうの学習 1 回の値です。同じネットワークをそれぞれ学習シード ${seeds16.n} 個で比べると、20 アクションのチャンクは ${seeds16.chunk20.toFixed(2)}、1 アクションは ${seeds16.chunk1.toFixed(2)} です。`,
+    note: `DAgger は、方策が実際にたどり着いた状態にエキスパートのラベルを付け直します。行動クローニングの 0.06 に対して 0.12 で、理論の予測どおりの方向ですが、エキスパートには遠く及びません。2 つの学習はエポック数とシードも違うので、DAgger だけの効果を調べた比較ではありません。アクションをチャンクで予測する方策 (第 2 章) はここではるかに高い成功率ですが、ネットワークも違い、0.75 は良いほうの学習 1 回の値です。同じネットワークをそれぞれ学習シード ${seeds16.n} 個で比べると、20 アクションのチャンク (重なった予測を平均) は ${seeds16.chunk20.toFixed(2)}、1 アクションは ${seeds16.chunk1.toFixed(2)} です。`,
     caveat:
       '計測値: so-arm100-il、デモ 200 本、画像 + 固有受容、標準の物理、100 エピソード × 評価シード 4 (エキスパートは 5)、各行で学習シード 1。2026-12-23 に訂正: 5 つ目の評価シードはデモと同じ場面を使っていたため除きました。DAgger は 5 回の反復で 100 本のロールアウトにラベルを付け直したものです。',
   },
